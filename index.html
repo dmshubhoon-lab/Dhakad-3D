@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Dhakad 3D</title>
+<link rel="stylesheet" href="style.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.js", "three/addons/": "./vendor/addons/" } }
+</script>
+</head>
+<body>
+<header class="top">
+  <h1>Dhakad 3D</h1>
+  <button id="btn-settings" class="ghost" aria-label="सेटिंग">सेटिंग</button>
+</header>
+
+<main>
+  <section class="stage" aria-label="3D प्रीव्यू">
+    <canvas id="view"></canvas>
+    <div id="stage-empty" class="stage-empty">
+      <p>यहाँ ट्रैक्टर का 3D मॉडल दिखेगा</p>
+      <p class="small">घुमाने के लिए एक उँगली, ज़ूम के लिए दो उँगली</p>
+    </div>
+  </section>
+
+  <section class="panel">
+    <div id="thumbs" class="thumbs" aria-live="polite"></div>
+    <label class="btn secondary" for="photos">ट्रैक्टर की फोटो चुनें</label>
+    <input id="photos" type="file" accept="image/*" multiple hidden>
+
+    <button id="btn-generate" class="btn primary" disabled>AI से ट्रैक्टर बनाओ</button>
+
+    <div id="progress" class="progress" hidden>
+      <div class="bar"><span></span></div>
+      <p id="progress-text" role="status"></p>
+    </div>
+    <p id="message" class="message" role="alert" hidden></p>
+    <p id="notes" class="notes" hidden></p>
+
+    <details id="parts" class="parts" hidden>
+      <summary id="parts-summary"></summary>
+      <p id="parts-info" class="small"></p>
+      <ul id="parts-list" class="parts-list"></ul>
+    </details>
+
+    <div class="row">
+      <button id="btn-download" class="btn secondary" disabled>GLB डाउनलोड करें</button>
+      <label class="btn ghost" for="glb-file">GLB फ़ाइल खोलें</label>
+      <input id="glb-file" type="file" accept=".glb,model/gltf-binary,application/octet-stream" hidden>
+    </div>
+  </section>
+</main>
+
+<dialog id="dlg-settings">
+  <form method="dialog">
+    <h2>सेटिंग</h2>
+    <fieldset>
+      <legend>3D कैसे बने</legend>
+      <label class="opt"><input type="radio" name="engine" value="hf"> मुफ़्त Hugging Face AI (सिर्फ़ फोन + इंटरनेट)</label>
+      <label class="opt"><input type="radio" name="engine" value="own"> अपना सर्वर (एडवांस्ड, कंप्यूटर चाहिए)</label>
+    </fieldset>
+    <div id="set-hf">
+      <label for="hf-token">Hugging Face टोकन</label>
+      <input id="hf-token" type="password" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="hf_...">
+      <p class="small">मुफ़्त अकाउंट का अपना टोकन। यह सिर्फ़ इस फोन में ऐप के अंदर रहता है। मुफ़्त अकाउंट को रोज़ 5 GPU-मिनट मिलते हैं, इसलिए रोज़ कम ही मॉडल बनेंगे।</p>
+      <label for="hf-space">Space का नाम</label>
+      <input id="hf-space" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="microsoft/TRELLIS.2">
+    </div>
+    <div id="set-own" hidden>
+      <label for="own-url">सर्वर का पता</label>
+      <input id="own-url" type="url" inputmode="url" placeholder="http://192.168.1.10:8000" autocomplete="off">
+    </div>
+    <p id="server-status" class="small" role="status"></p>
+    <div class="row">
+      <button id="btn-test" class="btn secondary" type="button">जाँचें</button>
+      <button id="btn-save" class="btn primary" value="save">सेव करें</button>
+    </div>
+  </form>
+</dialog>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
